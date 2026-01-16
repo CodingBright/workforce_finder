@@ -14,10 +14,14 @@ return new class extends Migration
         Schema::create('user_information', function (Blueprint $table) {
             $table->id();
             $table->string('user_id');
-            $table->string('services',500);
-            $table->string('category');
-            $table->string('height_qualification');
-            $table->text('about',5000);
+            $table->string('phone');
+            $table->string('name');
+            $table->string('state');
+            $table->string('city')->nullable();
+            $table->string('services',500)->nullable();
+            $table->string('category')->nullable();
+            $table->string('height_qualification')->nullable();
+            $table->text('about',5000)->nullable();
             $table->timestamps();
         });
     }

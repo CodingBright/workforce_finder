@@ -1,16 +1,26 @@
-<?php
+ <?php
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\loginController;
 use App\Http\Controllers\userController;
 use App\Http\Controllers\profileeditController;
-
+use App\Http\Controllers\logoutController;
+use App\Http\Controllers\registrationController;
 
 /* ############################# Login with OTP Start ################################*/
 Route::get('/phone-number',  [LoginController::class, 'showLogin'])->name('login-otp');
 Route::post('/phone-number', [LoginController::class, 'sendOtp'])->name('sendOtp');
 Route::get('/verify-otp',    [LoginController::class, 'showVerifyForm'])->name('verifyOtp');
 Route::post('/verify-otp',   [LoginController::class, 'checkOtp'])->name('chackOtp');
+
+/* #############################  Customer Registration ################################*/
+Route::get('/register',    [registrationController::class, 'register'])->name('userRegistration');
+Route::post('/register',    [registrationController::class, 'savedetails'])->name('savedetails');
+// Route::get('/register', function () {
+//     return view('register');
+// });
+
+Route::get('/logout', [logoutController::class, 'logout'])->name('logout');
 
 /* ---------- User Info Routes (OTP verified only) ---------- */
 Route::middleware('otp.verified')->group(function () {
@@ -38,9 +48,6 @@ Route::get('/signin', function () {
     return view('login');
 });
 
-Route::get('/register', function () {
-    return view('register');
-});
 
 // Login with phone number
 // Route::get('/phone-number', function () {

@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\UserInformation;
 use Illuminate\Support\Str;   // ✅ Import Str helper
 use Illuminate\Support\Facades\Log;
+
 
 class loginController extends Controller
 {
@@ -152,70 +155,79 @@ class loginController extends Controller
           public function saveInformation(Request $request)
             {
                 $request->validate([
-                    'name' => 'required|string|max:255',
+                    'name'  => 'required|string|max:255',
                     'state' => 'required|string|max:255',
                 ]);
 
                 $phone = Session::get('phone_number');
-                $user = User::where('phone', $phone)->first();
-                // Generate a secure random password
-                $characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$!';
-                $password = substr(str_shuffle(str_repeat($characters, 8)), 0, 8);
-
+                $user  = User::where('phone', $phone)->first();
 
                 if (!$user) {
-                     Log::error('User not found while saving profile', ['phone' => $phone]);
+                    Log::error('User not found while saving profile', ['phone' => $phone]);
                     return redirect()->back()->withErrors(['error' => 'User not found.']);
                 }
 
-                // Extract first word of name (uppercase)
+                // Generate random password
+                $characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$!';
+                $password   = substr(str_shuffle(str_repeat($characters, 8)), 0, 8);
+
+                // Generate user_id
+                // status 1=customer, sttus 2=service provider status 3=superadmin
                 $firstWord = strtoupper(strtok($request->name, ' '));
+                $yearMonth = date('Ymd');
+                $status    = '1';
+                $user_role = 'customer';
 
-                // Format year + month (YYYYMM)
-                $yearMonth = date('Ym');
-
-                // Generate a unique userId
                 do {
-                    // Generate 2-character random string (letters + numbers)
                     $randPart = strtoupper(Str::random(2));
-
-                    // Build userId like @NAMEA9202508
-                    $userId = '@' . $firstWord . $randPart . $yearMonth;
+                    $userId   = '@' . $firstWord . $randPart . $yearMonth;
                 } while (User::where('user_id', $userId)->exists());
 
-                // Save the userId
-            $user_details = $user->update([
-                    'name' => $request->name,
-                    'state' => $request->state,
-                    'user_id' => $userId,
-                    'password' => md5($password),
-                ]);
-                //log when user updated the details
-                Log::info('User profile updated successfully', [
-                    'user_id' => $userId,
-                    'phone' => $user->phone,
-                ]);
-                if($user_details){
+                DB::beginTransaction();
 
+                try {
+                    // Update users table
+                    $user->update([
+                        'name'      => $request->name,
+                        'state'     => $request->state,
+                        'user_id'   => $userId,
+                        'password'  => md5($password),
+                        'status'    => $status,
+                        'user_roll' => $user_role,
+                    ]);
+
+                    // Insert into user_information table
+                    UserInformation::create([
+                        'user_id' => $userId,
+                        'phone'   => $phone,
+                        'name'    => $request->name,
+                        'state'   => $request->state,
+                    ]);
+
+                    DB::commit();
+
+                    // ✅ Verified ONLY after both succeed
                     Session::put('is_verified', true);
                     Session::put('user_id', $userId);
-                    return redirect()->route('Dashboard')->with('status', 'Profile updated successfully!');
-                } else {
-                    return redirect()->route('userInformation')->with('status', 'Something wents wrong Profile update ');
+
+                    Log::info('User profile verified successfully', [
+                        'user_id' => $userId,
+                        'phone'   => $phone,
+                    ]);
+
+                    return redirect()->route('Dashboard')
+                        ->with('status', 'Profile updated successfully!');
+
+                } catch (\Exception $e) {
+                    DB::rollBack();
+
+                    Log::error('Profile update failed', [
+                        'phone' => $phone,
+                        'error' => $e->getMessage(),
+                    ]);
+
+                    return redirect()->route('userInformation')
+                        ->with('error', 'Something went wrong. Please try again.');
                 }
-
             }
-
-
-
-        public function logout(Request $request)
-        {
-            // Clear only your custom session values
-            Session::forget(['is_verified', 'verified_phone']);
-
-            // Optionally clear everything:
-            // Session::flush();
-
-            return redirect()->route('login')->with('status', 'You have been logged out.');
-        }
 }

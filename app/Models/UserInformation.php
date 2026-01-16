@@ -13,6 +13,10 @@ class UserInformation extends Model
 
         protected $fillable = [
             'user_id',
+            'phone',
+            'name',
+            'state',
+            'city',
             'services',
             'category',
             'height_qualification',

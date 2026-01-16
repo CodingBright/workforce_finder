@@ -21,10 +21,11 @@ class User extends Authenticatable
         'user_id',
         'name',
         'state',
-        'city',
         'email',
         'phone',
         'password',
+        'status',
+        'user_roll',
     ];
 
     /**
