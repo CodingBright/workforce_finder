@@ -1,4 +1,9 @@
 *
-!private/
-!public/
 !.gitignore
+
+/public/uploads/
+/public/uploads/**
+/vendor/
+/node_modules/
+.env
+/storage/*.key
