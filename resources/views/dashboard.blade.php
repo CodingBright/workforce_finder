@@ -177,7 +177,42 @@
           Category You May Like
         </h3>
       </div>
-        <div class="row">
+      <div class="row">
+        @foreach($users as $user)
+            <div class="col-md-6 col-lg-4">
+                <div class="box">
+                    <a href="#">
+                        <div class="price_box">
+                            <h6 class="price_heading">
+                                <div class="stars-outer" data-rating="3">
+                                    <div class="stars-inner"></div>
+                                </div>
+                            </h6>
+                            <h6 class="location">
+                                <span class="location-symbol">
+                                    <i class="fa fa-map-marker" aria-hidden="true"></i>
+                                </span>
+                                <span class="location-name">
+                                    {{ $user->state }}
+                                </span>
+                            </h6>
+                        </div>
+
+                        <div class="img-box">
+                            <img src="{{ asset('images/users/demo.png') }}" alt="">
+                        </div>
+
+                        <div class="detail-box">
+                            <h6>{{ $user->name }}</h6>
+                            <h5>Technicians</h5>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        @endforeach
+        </div>
+
+        <!-- <div class="row">
             <div class="col-md-6 col-lg-4">
               <div class="box">
                 <a href="#">
@@ -256,7 +291,7 @@
                 </a>
               </div>
             </div>
-        </div>
+        </div> -->
       </div>
     </section>
 
@@ -397,8 +432,8 @@
   <!-- <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCh39n5U-4IoWpsVGUHWdqB6puEkhRLdmI&callback=myMap"></script> -->
   <!-- End Google Map -->
  <script src="assets/js/rating.js"></script>
- 
- 
+
+
 
 </body>
 

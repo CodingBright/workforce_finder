@@ -18,71 +18,103 @@
 							User Registration
 						</span>
 					</div>
-					<form class="login100-form validate-form flex-sb flex-w">
+					<form class="login100-form validate-form flex-sb flex-w"
+                        action="{{ route('userRegistration') }}"
+                        method="post">
 
-						<div class="p-t-13 p-b-9">
-							<span class="txt1">
-								Name
-							</span>
-						</div>
-						<div class="wrap-input100 validate-input" data-validate = "Username is required">
-							<input class="input100 input-reg" type="text" name="username" >
-							<span class="focus-input100"></span>
-						</div>
+                        @csrf
+
+                        {{-- Name --}}
                         <div class="p-t-13 p-b-9">
-							<span class="txt1">
-								Phone Number
-							</span>
-						</div>
-						<div class="wrap-input100 validate-input" data-validate = "phone number is required">
-							<input class="input100 input-reg" type="number" name="phone" >
-							<span class="focus-input100"></span>
-						</div>
+                            <span class="txt1">Name</span>
+                        </div>
+                        <div class="wrap-input100">
+                            <input class="input100 input-reg @error('username') is-invalid @enderror"
+                                type="text"
+                                name="username"
+                                value="{{ old('username') }}">
+                            <span class="focus-input100"></span>
+                        </div>
+                        @error('username')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror
+
+
+                        {{-- Phone --}}
                         <div class="p-t-13 p-b-9">
-							<span class="txt1">
-								PIN Code Number
-							</span>
-						</div>
-						<div class="wrap-input100 validate-input" data-validate = "PIN code number is required">
-							<input class="input100 input-reg" type="number" name="pin" >
-							<span class="focus-input100"></span>
-						</div>
+                            <span class="txt1">Phone Number</span>
+                        </div>
+                        <div class="wrap-input100">
+                            <input class="input100 input-reg @error('phone') is-invalid @enderror"
+                                type="number"
+                                name="phone"
+                                value="{{ old('phone') }}">
+                            <span class="focus-input100"></span>
+                        </div>
+                        @error('phone')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror
+
+
+                        {{-- PIN --}}
                         <div class="p-t-13 p-b-9">
-							<span class="txt1">
-								Email Address
-							</span>
-						</div>
-						<div class="wrap-input100 validate-input" data-validate = "Email address is required">
-							<input class="input100 input-reg" type="email" name="email" >
-							<span class="focus-input100"></span>
-						</div>
+                            <span class="txt1">PIN Code Number</span>
+                        </div>
+                        <div class="wrap-input100">
+                            <input class="input100 input-reg @error('pin') is-invalid @enderror"
+                                type="number"
+                                name="pin"
+                                value="{{ old('pin') }}">
+                            <span class="focus-input100"></span>
+                        </div>
+                        @error('pin')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror
 
-						<div class="p-t-13 p-b-9">
-							<span class="txt1">
-								Password
-							</span>
-						</div>
-						<div class="wrap-input100 validate-input" data-validate = "Password is required">
-							<input class="input100 input-reg" type="password" name="pass" >
-							<span class="focus-input100"></span>
-						</div>
 
-						<div class="container-login100-form-btn m-t-17">
-							<button class="login100-form-btn">
-								Submit
-							</button>
-						</div>
+                        {{-- Email --}}
+                        <div class="p-t-13 p-b-9">
+                            <span class="txt1">Email Address</span>
+                        </div>
+                        <div class="wrap-input100">
+                            <input class="input100 input-reg @error('email') is-invalid @enderror"
+                                type="email"
+                                name="email"
+                                value="{{ old('email') }}">
+                            <span class="focus-input100"></span>
+                        </div>
+                        @error('email')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror
 
-						<div class="w-full text-center p-t-5">
-							<span class="txt2">
-								Already registered ?
-							</span>
 
-							<a href="{{ asset('/signin') }}" class="txt2 bo1">
-								Sign In
-							</a>
-						</div>
-					</form>
+                        {{-- Password --}}
+                        <div class="p-t-13 p-b-9">
+                            <span class="txt1">Password</span>
+                        </div>
+                        <div class="wrap-input100">
+                            <input class="input100 input-reg @error('pass') is-invalid @enderror"
+                                type="password"
+                                name="pass">
+                            <span class="focus-input100"></span>
+                        </div>
+                        @error('pass')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror
+
+
+                        <div class="container-login100-form-btn m-t-17">
+                            <button class="login100-form-btn">
+                                Submit
+                            </button>
+                        </div>
+
+                        <div class="w-full text-center p-t-5">
+                            <span class="txt2">Already registered ?</span>
+                            <a href="{{ asset('/signin') }}" class="txt2 bo1">Sign In</a>
+                        </div>
+                    </form>
+
 				</div>
 			</div>
 		</div>

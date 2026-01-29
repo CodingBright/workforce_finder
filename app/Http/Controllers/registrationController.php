@@ -10,4 +10,15 @@ class registrationController extends Controller
         {
              return view('register');;
         }
+
+    public function useregisreationdetails(Request $request)
+        {
+              $request->validate([
+                'username' => 'required|string|max:255',
+                'phone'    => 'required|digits:10',
+                'pin'      => 'required|digits:6',
+                'email'    => 'required|email|unique:users,email',
+                'pass'     => 'required|min:6',
+            ]);
+        }
 }

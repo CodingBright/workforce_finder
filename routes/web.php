@@ -15,7 +15,7 @@ Route::post('/verify-otp',   [LoginController::class, 'checkOtp'])->name('chackO
 
 /* #############################  Customer Registration ################################*/
 Route::get('/register',    [registrationController::class, 'register'])->name('userRegistration');
-Route::post('/register',    [registrationController::class, 'savedetails'])->name('savedetails');
+Route::post('/register',    [registrationController::class, 'useregisreationdetails'])->name('userRegistration');
 // Route::get('/register', function () {
 //     return view('register');
 // });
